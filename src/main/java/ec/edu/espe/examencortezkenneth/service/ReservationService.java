@@ -34,17 +34,18 @@ public class ReservationService {
             throw new IllegalArgumentException("Hours out of allowed range");
         }
 
-        //Regla de negocio: no se puede crear una reserva si la sala ya se encuentra reservada
-        if (reservationRepository.existsActiveReservationByRoomCode(roomCode)) {
-            throw new IllegalArgumentException("Room already reserved");
-        }
-
         //Regla de negocio: no se permite crear reservas para usuarios bloqueados por políticas institucionales
         if (userPolicyClient.isBlocked(email)) {
             throw new IllegalArgumentException("User blocked");
         }
 
+        //Regla de negocio: no se puede crear una reserva si la sala ya se encuentra reservada
+        if (reservationRepository.existsActiveReservationByRoomCode(roomCode)) {
+            throw new IllegalArgumentException("Room already reserved");
+        }
+
         RoomReservation reservation = new RoomReservation(roomCode, email, hours);
+
         RoomReservation saved = reservationRepository.save(reservation);
 
         return new ReservationResponse(saved.getId(), saved.getRoomCode(), ReservationStatus.CREATED.name());

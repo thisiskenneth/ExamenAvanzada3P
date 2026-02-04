@@ -84,24 +84,25 @@ public class ReservationServiceTest {
         verifyNoInteractions(reservationRepository, userPolicyClient);
     }
 
-//    @Test
-//    void createReservation_roomAlreadyReserved_shouldThrow_andNotSave() {
-//        //Arrange
-//        String roomCode = "EXA-101";
-//        String email = "kacortez@espe.edu.ec";
-//        int hours = 2;
-//
-//        when(userPolicyClient.isBlocked(email)).thenReturn(false);
-//        when(reservationRepository.existsActiveReservationByRoomCode(roomCode)).thenReturn(true);
-//
-//        //Act + Assert
-//        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
-//                () -> reservationService.createReservation(roomCode, email, hours));
-//
-//        assertEquals("Room already reserved", exception.getMessage());
-//
-//        verify(userPolicyClient).isBlocked(email);
-//        verify(reservationRepository).existsActiveReservationByRoomCode(roomCode);
-//        verify(reservationRepository, never()).save(any());
-//    }
+    //Kenneth Cortez
+    @Test
+    void createReservation_roomAlreadyReserved_shouldThrow_andNotSave() {
+        //Arrange
+        String roomCode = "EXA-101";
+        String email = "kacortez@espe.edu.ec";
+        int hours = 2;
+
+        when(userPolicyClient.isBlocked(email)).thenReturn(false);
+        when(reservationRepository.existsActiveReservationByRoomCode(roomCode)).thenReturn(true);
+
+        //Act + Assert
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> reservationService.createReservation(roomCode, email, hours));
+
+        assertEquals("Room already reserved", exception.getMessage());
+
+        verify(userPolicyClient).isBlocked(email);
+        verify(reservationRepository).existsActiveReservationByRoomCode(roomCode);
+        verify(reservationRepository, never()).save(any());
+    }
 }
